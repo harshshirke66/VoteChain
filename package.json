@@ -1,0 +1,31 @@
+{
+  "name": "bct-voting-dapp",
+  "version": "1.0.0",
+  "description": "Decentralized Voting DApp using Truffle, Solidity, React, TypeScript, and Ganache for BCT Mini Project",
+  "main": "truffle-config.js",
+  "scripts": {
+    "compile": "truffle compile",
+    "migrate": "truffle migrate --network development",
+    "migrate:reset": "truffle migrate --reset --network development",
+    "migrate:cli": "truffle migrate --network ganache_cli",
+    "test": "truffle test",
+    "copy-contracts": "node scripts/copy-contracts.js",
+    "postmigrate": "npm run copy-contracts",
+    "client:install": "cd client && npm install",
+    "client:dev": "cd client && npm run dev",
+    "client:build": "cd client && npm run build",
+    "dev": "cd client && npm run dev"
+  },
+  "keywords": [
+    "blockchain",
+    "solidity",
+    "truffle",
+    "ganache",
+    "react",
+    "typescript",
+    "web3",
+    "voting-dapp"
+  ],
+  "author": "",
+  "license": "MIT"
+}
