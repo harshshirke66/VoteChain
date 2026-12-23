@@ -1,12 +1,10 @@
 import React from 'react';
 import { WalletState } from '../types/voting';
 import { formatAddress } from '../utils/web3Helper';
-import { Vote, Wallet, HelpCircle, Sun, Moon, ShieldCheck } from 'lucide-react';
+import { Vote, Wallet, HelpCircle, ShieldCheck } from 'lucide-react';
 
 interface NavbarProps {
   wallet: WalletState;
-  theme: 'light' | 'dark';
-  onToggleTheme: () => void;
   onConnectMetaMask: () => void;
   onDisconnect: () => void;
   onOpenGuide: () => void;
@@ -14,8 +12,6 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = ({
   wallet,
-  theme,
-  onToggleTheme,
   onConnectMetaMask,
   onDisconnect,
   onOpenGuide,
@@ -30,27 +26,17 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
           <div>
             <div className="flex-center gap-2">
-              <h1 className="brand-title">Decentralized Voting DApp</h1>
-              <span className="brand-version-chip">v1.0 Truffle</span>
+              <h1 className="brand-title">VoteChain</h1>
+              <span className="brand-version-chip">v1.0</span>
             </div>
             <span className="brand-subtitle">
-              Ethereum Distributed Ledger • Verified Smart Contract • BCT Practical
+              Decentralized Governance • Ethereum Smart Contract
             </span>
           </div>
         </div>
 
         {/* Right Actions Toolbar */}
         <div className="navbar-actions">
-          {/* Theme Toggle Button */}
-          <button
-            className="theme-toggle-btn"
-            onClick={onToggleTheme}
-            title={`Switch to ${theme === 'light' ? 'Dark' : 'Light'} Mode`}
-            aria-label="Toggle Theme"
-          >
-            {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
-          </button>
-
           {/* Practical Setup Guide Button */}
           <button
             className="btn btn-secondary btn-sm"

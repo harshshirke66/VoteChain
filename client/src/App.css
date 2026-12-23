@@ -1107,3 +1107,591 @@
     align-items: flex-start;
   }
 }
+
+/* ==========================================================================
+   Your Vote Badge, On-Chain Vote Receipt & Live Activity Feed
+   ========================================================================== */
+.candidate-badges-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.badge-your-vote {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.22rem 0.6rem;
+  border-radius: var(--radius-full);
+  background: var(--color-emerald-light);
+  color: var(--color-emerald);
+  border: 1px solid rgba(5, 150, 105, 0.28);
+}
+
+[data-theme='dark'] .badge-your-vote {
+  background: rgba(16, 185, 129, 0.14);
+  color: #34d399;
+  border-color: rgba(52, 211, 153, 0.3);
+}
+
+.user-voted-card {
+  border-color: rgba(5, 150, 105, 0.45) !important;
+  box-shadow: 0 8px 24px rgba(5, 150, 105, 0.1);
+}
+
+.btn-voted-choice {
+  background: var(--color-emerald-light);
+  color: var(--color-emerald);
+  border: 1px solid rgba(5, 150, 105, 0.35);
+  font-weight: 600;
+  cursor: default;
+}
+
+[data-theme='dark'] .btn-voted-choice {
+  background: rgba(16, 185, 129, 0.15);
+  color: #34d399;
+  border-color: rgba(52, 211, 153, 0.3);
+}
+
+/* Vote Receipt Card */
+.receipt-card {
+  padding: 1.35rem 1.5rem;
+  border-left: 4px solid var(--color-emerald);
+}
+
+.receipt-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.receipt-icon-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--color-emerald-light);
+  color: var(--color-emerald);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+[data-theme='dark'] .receipt-icon-badge {
+  background: rgba(16, 185, 129, 0.15);
+  color: #34d399;
+}
+
+.receipt-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.receipt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.9rem;
+}
+
+.receipt-metric {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.receipt-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.receipt-value {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.receipt-candidate {
+  color: var(--color-primary);
+}
+
+.receipt-copy-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.copy-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.25rem 0.55rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.copy-mini-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+/* Live On-Chain Activity Feed */
+.activity-section {
+  padding: 1.4rem 1.5rem;
+}
+
+.activity-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.1rem;
+}
+
+.activity-icon-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+[data-theme='dark'] .activity-icon-badge {
+  background: rgba(99, 102, 241, 0.16);
+  color: #818cf8;
+}
+
+.activity-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.activity-count-pill {
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-full);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+}
+
+.activity-empty {
+  padding: 1.8rem 1rem;
+  text-align: center;
+  border: 1px dashed var(--border-color);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.activity-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  transition: var(--transition);
+}
+
+.activity-row:hover {
+  border-color: var(--border-active);
+}
+
+.activity-row-left {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-width: 0;
+}
+
+.activity-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.activity-dot.theme-indigo {
+  background: #4f46e5;
+  box-shadow: 0 0 8px rgba(79, 70, 229, 0.5);
+}
+
+.activity-dot.theme-cyan {
+  background: #0284c7;
+  box-shadow: 0 0 8px rgba(2, 132, 199, 0.5);
+}
+
+.activity-dot.theme-emerald {
+  background: #059669;
+  box-shadow: 0 0 8px rgba(5, 150, 105, 0.5);
+}
+
+.activity-voter-line {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.activity-address {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.activity-candidate {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.activity-meta-line {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 0.2rem;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.activity-meta-line span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* ==========================================================================
+   VoteChain Hero Pill & Standby Contract Polish
+   ========================================================================== */
+.hero-pill-tag {
+  background: var(--color-primary-light) !important;
+  color: var(--color-primary) !important;
+  border: 1px solid rgba(79, 70, 229, 0.22) !important;
+}
+
+[data-theme='dark'] .hero-pill-tag {
+  background: rgba(99, 102, 241, 0.14) !important;
+  color: #a5b4fc !important;
+  border-color: rgba(129, 140, 248, 0.28) !important;
+}
+
+.badge-standby {
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+}
+
+.standby-notice {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.95rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.standby-notice-header {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.standby-artifact-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.2rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  width: fit-content;
+}
+
+/* ==========================================================================
+   Obsidian + Electric Violet & Cyan Flagship Overrides
+   ========================================================================== */
+[data-theme='dark'] .navbar-container {
+  background: rgba(6, 8, 15, 0.82);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.brand-icon-wrapper {
+  background: linear-gradient(135deg, #7c3aed, #06b6d4);
+  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.4);
+}
+
+[data-theme='dark'] .brand-title {
+  background: linear-gradient(135deg, #ffffff 0%, #c4b5fd 55%, #67e8f9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+[data-theme='dark'] .glass-panel:hover {
+  border-color: rgba(139, 92, 246, 0.35);
+}
+
+[data-theme='dark'] .hero-election-panel {
+  background: linear-gradient(135deg, rgba(16, 22, 38, 0.92), rgba(24, 20, 48, 0.88));
+  border: 1px solid rgba(139, 92, 246, 0.28);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #7c3aed, #4f46e5, #0891b2);
+  background-size: 150% 150%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-position: right center;
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.45);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   Editorial Alabaster + Deep Obsidian Hero Redesign (Zero White-Blue Wash)
+   ========================================================================== */
+.navbar-container {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-bottom: 1px solid #e4e3dc !important;
+  box-shadow: 0 1px 3px rgba(17, 24, 39, 0.04) !important;
+}
+
+.brand-icon-wrapper {
+  background: #111827 !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(17, 24, 39, 0.18) !important;
+}
+
+.brand-title {
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  -webkit-text-fill-color: #111827 !important;
+  color: #111827 !important;
+}
+
+.brand-version-chip {
+  background: #f1f0eb !important;
+  color: #111827 !important;
+  border: 1px solid #e4e3dc !important;
+}
+
+.glass-panel {
+  background: #ffffff !important;
+  border: 1px solid #e4e3dc !important;
+  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04), 0 8px 24px rgba(17, 24, 39, 0.04) !important;
+}
+
+.glass-panel:hover {
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 4px 12px rgba(17, 24, 39, 0.06), 0 14px 32px rgba(17, 24, 39, 0.06) !important;
+}
+
+/* High-Contrast Dark Obsidian Hero Banner on Light Alabaster Page */
+.hero-election-panel {
+  background: linear-gradient(135deg, #0f172a 0%, #111827 60%, #064e3b 140%) !important;
+  border: 1px solid #1f2937 !important;
+  border-radius: 20px !important;
+  padding: 2rem 2.25rem !important;
+  color: #f8fafc !important;
+  box-shadow: 0 20px 44px rgba(15, 23, 42, 0.16) !important;
+}
+
+.hero-content-grid {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1.75rem !important;
+}
+
+.hero-pill-tag {
+  background: rgba(16, 185, 129, 0.14) !important;
+  color: #34d399 !important;
+  border: 1px solid rgba(52, 211, 153, 0.28) !important;
+}
+
+.hero-title {
+  color: #ffffff !important;
+  font-size: 1.85rem !important;
+  letter-spacing: -0.025em !important;
+}
+
+.hero-subtitle {
+  color: #cbd5e1 !important;
+  max-width: 640px !important;
+}
+
+.hero-stats-row {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 1rem !important;
+  width: 100% !important;
+}
+
+@media (max-width: 768px) {
+  .hero-stats-row {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+.stat-widget {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(12px) !important;
+}
+
+.stat-widget-label {
+  color: #94a3b8 !important;
+}
+
+.stat-widget-value {
+  color: #ffffff !important;
+}
+
+.stat-widget-status {
+  color: #34d399 !important;
+}
+
+/* Crisp Obsidian Primary Buttons */
+.btn-primary {
+  background: #111827 !important;
+  color: #ffffff !important;
+  border: 1px solid #111827 !important;
+  box-shadow: 0 4px 12px rgba(17, 24, 39, 0.16) !important;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #1f2937 !important;
+  box-shadow: 0 8px 20px rgba(17, 24, 39, 0.24) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Clean Neutral Surface Blocks */
+.info-block,
+.standby-notice,
+.receipt-metric,
+.activity-row {
+  background: #f7f6f2 !important;
+  border-color: #e4e3dc !important;
+}
+
+.progress-fill.theme-indigo {
+  background: linear-gradient(90deg, #111827, #374151) !important;
+}
+
+.progress-fill.theme-cyan {
+  background: linear-gradient(90deg, #0f766e, #14b8a6) !important;
+}
+
+.progress-fill.theme-emerald {
+  background: linear-gradient(90deg, #059669, #34d399) !important;
+}
+
+/* ==========================================================================
+   Hero Alignment & Stat Icon Polish
+   ========================================================================== */
+.hero-lead-box {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  text-align: left !important;
+  gap: 0.65rem !important;
+}
+
+.hero-election-panel {
+  box-shadow: 0 20px 44px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+.hero-stats-row .stat-widget {
+  padding: 1rem 1.15rem !important;
+  border-radius: 14px !important;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease !important;
+}
+
+.hero-stats-row .stat-widget:hover {
+  background: rgba(255, 255, 255, 0.09) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  transform: translateY(-2px);
+}
+
+.hero-stats-row .stat-widget-icon {
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 10px !important;
+}
+
+.hero-stats-row .stat-widget-icon.icon-indigo {
+  background: rgba(255, 255, 255, 0.09) !important;
+  color: #e2e8f0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+.hero-stats-row .stat-widget-icon.icon-cyan {
+  background: rgba(20, 184, 166, 0.15) !important;
+  color: #2dd4bf !important;
+  border: 1px solid rgba(45, 212, 191, 0.24) !important;
+}
+
+.hero-stats-row .stat-widget-icon.icon-emerald {
+  background: rgba(16, 185, 129, 0.15) !important;
+  color: #34d399 !important;
+  border: 1px solid rgba(52, 211, 153, 0.24) !important;
+}
+
+/* ==========================================================================
+   Full-Width Container & Flush-Left Hero Alignment
+   ========================================================================== */
+.navbar-content {
+  max-width: 1360px !important;
+  padding: 0 2rem !important;
+}
+
+.hero-content-grid {
+  align-items: stretch !important;
+}

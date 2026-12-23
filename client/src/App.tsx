@@ -8,17 +8,14 @@ import { WinnerBanner } from './components/WinnerBanner';
 import { CandidateList } from './components/CandidateList';
 import { TransactionModal } from './components/TransactionModal';
 import { GanacheGuideModal } from './components/GanacheGuideModal';
+import { VoteReceiptCard } from './components/VoteReceiptCard';
+import { ActivityFeed } from './components/ActivityFeed';
 import { ShieldCheck, Cpu, Code2, Layers } from 'lucide-react';
 import './App.css';
 
 export function App() {
-  const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const [activeVotingId, setActiveVotingId] = useState<number | null>(null);
   const [isGuideOpen, setIsGuideOpen] = useState<boolean>(false);
-
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
-  };
 
   // Web3 Connection State
   const {
@@ -40,6 +37,8 @@ export function App() {
     isLoading,
     contractError,
     transactionState,
+    voteHistory,
+    userReceipt,
     castVote,
     resetTransactionState,
     refreshData,
@@ -61,12 +60,10 @@ export function App() {
   };
 
   return (
-    <div className="app-layout" data-theme={theme}>
+    <div className="app-layout" data-theme="light">
       {/* Top Navigation */}
       <Navbar
         wallet={wallet}
-        theme={theme}
-        onToggleTheme={toggleTheme}
         onConnectMetaMask={connectMetaMask}
         onDisconnect={disconnectWallet}
         onOpenGuide={() => setIsGuideOpen(true)}
@@ -90,6 +87,9 @@ export function App() {
             <ContractInfoCard contractInfo={contractInfo} error={contractError} />
           </div>
 
+          {/* Verified On-Chain Vote Receipt (shown once user has voted) */}
+          <VoteReceiptCard hasVoted={hasVoted} receipt={userReceipt} />
+
           {/* Official Candidate Ballot Grid */}
           <div className="mt-4">
             <CandidateList
@@ -98,11 +98,15 @@ export function App() {
               hasVoted={hasVoted}
               isConnected={wallet.isConnected}
               activeVotingId={activeVotingId}
+              votedCandidateId={userReceipt ? userReceipt.candidateId : null}
               isLoading={isLoading}
               onVote={handleVote}
               onConnectWallet={connectMetaMask}
             />
           </div>
+
+          {/* Live On-Chain Activity Feed */}
+          <ActivityFeed events={voteHistory} currentAddress={wallet.address} />
         </div>
       </main>
 
@@ -128,7 +132,7 @@ export function App() {
             <span className="tech-badge"><ShieldCheck size={13} /> Web3.js + React TS</span>
           </div>
           <p className="footer-note text-xs text-muted">
-            Blockchain Technology (BCT) Practical Mini Project • Verified On-Chain State
+            VoteChain • Decentralized On-Chain Governance • Verified Smart Contract State
           </p>
         </div>
       </footer>

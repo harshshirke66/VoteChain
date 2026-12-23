@@ -9,6 +9,7 @@ interface CandidateListProps {
   hasVoted: boolean;
   isConnected: boolean;
   activeVotingId: number | null;
+  votedCandidateId: number | null;
   isLoading: boolean;
   onVote: (candidateId: number) => void;
   onConnectWallet: () => void;
@@ -20,6 +21,7 @@ export const CandidateList: React.FC<CandidateListProps> = ({
   hasVoted,
   isConnected,
   activeVotingId,
+  votedCandidateId,
   isLoading,
   onVote,
   onConnectWallet,
@@ -67,6 +69,7 @@ export const CandidateList: React.FC<CandidateListProps> = ({
               key={candidate.id}
               candidate={candidate}
               isLeader={isLeader}
+              isUserChoice={votedCandidateId === candidate.id}
               hasVoted={hasVoted}
               isConnected={isConnected}
               isVotingThis={isVotingThis}

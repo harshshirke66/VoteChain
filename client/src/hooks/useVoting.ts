@@ -5,6 +5,7 @@ import {
   WinnerInfo,
   ContractInfo,
   TransactionState,
+  VoteEvent,
 } from '../types/voting';
 import { getVotingContract, getNetworkName, GANACHE_GUI_RPC, getDefaultArtifactNetwork } from '../utils/web3Helper';
 
@@ -16,6 +17,8 @@ export function useVoting(web3: Web3 | null, userAddress: string | null, network
   const [contractInfo, setContractInfo] = useState<ContractInfo | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [contractError, setContractError] = useState<string | null>(null);
+  const [voteHistory, setVoteHistory] = useState<VoteEvent[]>([]);
+  const [userReceipt, setUserReceipt] = useState<VoteEvent | null>(null);
 
   const [transactionState, setTransactionState] = useState<TransactionState>({
     status: 'idle',
@@ -90,6 +93,44 @@ export function useVoting(web3: Web3 | null, userAddress: string | null, network
       if (userAddress) {
         const voted: boolean = await contract.methods.hasUserVoted(userAddress).call();
         setHasVoted(voted);
+      } else {
+        setHasVoted(false);
+      }
+
+      // Fetch VoteCast blockchain events for live activity feed & user receipt
+      try {
+        const pastEvents: any[] = await contract.getPastEvents('VoteCast', {
+          fromBlock: 0,
+          toBlock: 'latest',
+        });
+
+        const parsedEvents: VoteEvent[] = pastEvents
+          .map((ev: any) => {
+            const rv = ev.returnValues || {};
+            return {
+              voter: String(rv.voter || ''),
+              candidateId: Number(rv.candidateId ?? 0),
+              candidateName: String(rv.candidateName || `Candidate #${Number(rv.candidateId ?? 0) + 1}`),
+              newVoteCount: Number(rv.newVoteCount ?? 0),
+              timestamp: Number(rv.timestamp ?? 0),
+              transactionHash: String(ev.transactionHash || ''),
+              blockNumber: Number(ev.blockNumber ?? 0),
+            };
+          })
+          .sort((a, b) => b.blockNumber - a.blockNumber || b.timestamp - a.timestamp);
+
+        setVoteHistory(parsedEvents);
+
+        if (userAddress) {
+          const match = parsedEvents.find(
+            (ev) => ev.voter.toLowerCase() === userAddress.toLowerCase()
+          );
+          setUserReceipt(match || null);
+        } else {
+          setUserReceipt(null);
+        }
+      } catch (eventErr) {
+        console.warn('Could not fetch VoteCast events:', eventErr);
       }
 
       setContractInfo({
@@ -226,6 +267,8 @@ export function useVoting(web3: Web3 | null, userAddress: string | null, network
     isLoading,
     contractError,
     transactionState,
+    voteHistory,
+    userReceipt,
     castVote,
     resetTransactionState,
     refreshData: loadContractData,

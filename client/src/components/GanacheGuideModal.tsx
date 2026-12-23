@@ -87,7 +87,7 @@ export const GanacheGuideModal: React.FC<GanacheGuideModalProps> = ({ isOpen, on
           <div className="guide-step-card">
             <div className="guide-step-number">5</div>
             <div className="guide-step-text">
-              <h4 className="guide-step-title">Demonstrate BCT Concepts in Practical</h4>
+              <h4 className="guide-step-title">Verify Live Smart Contract State</h4>
               <ul className="guide-list text-xs text-muted">
                 <li><strong>1. Cast Vote:</strong> Vote for Candidate #1. MetaMask requests gas signature, creates a transaction, and increases the vote tally on-chain.</li>
                 <li><strong>2. One-Address-One-Vote Rule:</strong> Try voting again with the same account. The UI and smart contract will prevent double-voting.</li>

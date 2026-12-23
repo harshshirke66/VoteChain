@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ContractInfo } from '../types/voting';
-import { formatAddress } from '../utils/web3Helper';
-import { FileCode2, Copy, Check, BarChart3, Users, Network, CheckCircle2 } from 'lucide-react';
+import { formatAddress, getDefaultArtifactNetwork } from '../utils/web3Helper';
+import { FileCode2, Copy, Check, BarChart3, Users, Network, CheckCircle2, Radio } from 'lucide-react';
 
 interface ContractInfoCardProps {
   contractInfo: ContractInfo | null;
@@ -31,8 +31,9 @@ export const ContractInfoCard: React.FC<ContractInfoCardProps> = ({ contractInfo
             <span className="card-sub-header">Solidity 0.8.19 • EVM Deployed</span>
           </div>
         </div>
-        <span className="badge badge-info">
-          <CheckCircle2 size={12} /> Truffle Deployed
+        <span className={`badge ${contractInfo ? 'badge-info' : 'badge-standby'}`}>
+          {contractInfo ? <CheckCircle2 size={12} /> : <Radio size={12} />}
+          {contractInfo ? 'On-Chain Live' : 'Node Standby'}
         </span>
       </div>
 
@@ -89,8 +90,20 @@ export const ContractInfoCard: React.FC<ContractInfoCardProps> = ({ contractInfo
         ) : (
           <div className="contract-not-loaded">
             {error ? (
-              <div className="alert-box alert-danger">
-                <span>{error}</span>
+              <div className="standby-notice">
+                <div className="standby-notice-header">
+                  <Radio size={15} className="text-primary" />
+                  <span>Local Ganache Node Offline</span>
+                </div>
+                <p className="text-xs text-muted">
+                  Start Ganache on <span className="font-mono">127.0.0.1:7545</span> or connect MetaMask to sync live contract state.
+                </p>
+                {getDefaultArtifactNetwork().address && (
+                  <div className="standby-artifact-row font-mono text-xs">
+                    <span className="text-muted">Artifact:</span>
+                    <span>{formatAddress(getDefaultArtifactNetwork().address!)}</span>
+                  </div>
+                )}
               </div>
             ) : (
               <div className="flex-center gap-2 text-muted text-sm">

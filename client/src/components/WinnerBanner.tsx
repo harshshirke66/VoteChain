@@ -1,6 +1,6 @@
 import React from 'react';
 import { WinnerInfo, ContractInfo } from '../types/voting';
-import { Award, Users, BarChart3, ShieldCheck, Sparkles } from 'lucide-react';
+import { Award, Users, BarChart3, ShieldCheck } from 'lucide-react';
 
 interface WinnerBannerProps {
   winner: WinnerInfo | null;
@@ -21,15 +21,15 @@ export const WinnerBanner: React.FC<WinnerBannerProps> = ({ winner, totalVotes, 
         {/* Left: Main Election Status */}
         <div className="hero-lead-box">
           <div className="hero-pill-tag">
-            <Sparkles size={14} className="text-amber animate-spin-slow" />
-            <span>Official BCT On-Chain Election</span>
+            <span className="mini-pulse-dot"></span>
+            <span>VoteChain On-Chain Election</span>
           </div>
 
           {isZeroVotes ? (
             <div>
-              <h2 className="hero-title">Decentralized Voting Live</h2>
+              <h2 className="hero-title">VoteChain Governance Live</h2>
               <p className="hero-subtitle">
-                Ballots are initialized on the Ethereum smart contract. Connect your MetaMask wallet to cast your immutable vote.
+                Ballots are initialized on the Ethereum smart contract. Connect your MetaMask wallet or local Ganache node to cast your immutable vote.
               </p>
             </div>
           ) : isTie ? (

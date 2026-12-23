@@ -47,3 +47,13 @@ export interface TransactionState {
   errorMessage: string | null;
   timestamp: number | null;
 }
+
+export interface VoteEvent {
+  voter: string;
+  candidateId: number;
+  candidateName: string;
+  newVoteCount: number;
+  timestamp: number;
+  transactionHash: string;
+  blockNumber: number;
+}

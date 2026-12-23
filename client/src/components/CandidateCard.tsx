@@ -1,10 +1,11 @@
 import React from 'react';
 import { Candidate } from '../types/voting';
-import { Vote, Check, Award, Shield, Cpu, Landmark } from 'lucide-react';
+import { Vote, Check, CheckCircle2, Award, Shield, Cpu, Landmark } from 'lucide-react';
 
 interface CandidateCardProps {
   candidate: Candidate;
   isLeader: boolean;
+  isUserChoice: boolean;
   hasVoted: boolean;
   isConnected: boolean;
   isVotingThis: boolean;
@@ -16,6 +17,7 @@ interface CandidateCardProps {
 export const CandidateCard: React.FC<CandidateCardProps> = ({
   candidate,
   isLeader,
+  isUserChoice,
   hasVoted,
   isConnected,
   isVotingThis,
@@ -54,7 +56,7 @@ export const CandidateCard: React.FC<CandidateCardProps> = ({
     <div
       className={`candidate-card glass-panel ${
         isLeader && candidate.voteCount > 0 ? 'leader-card-glow' : ''
-      }`}
+      } ${isUserChoice ? 'user-voted-card' : ''}`}
     >
       {/* Top Banner with Avatar & Badges */}
       <div className="candidate-card-header">
@@ -68,12 +70,20 @@ export const CandidateCard: React.FC<CandidateCardProps> = ({
           </div>
         </div>
 
-        {isLeader && candidate.voteCount > 0 && (
-          <span className="badge badge-crown animate-bounce-subtle">
-            <Award size={13} />
-            <span>Leading</span>
-          </span>
-        )}
+        <div className="candidate-badges-row">
+          {isUserChoice && (
+            <span className="badge badge-your-vote">
+              <CheckCircle2 size={13} />
+              <span>Your Vote</span>
+            </span>
+          )}
+          {isLeader && candidate.voteCount > 0 && (
+            <span className="badge badge-crown animate-bounce-subtle">
+              <Award size={13} />
+              <span>Leading</span>
+            </span>
+          )}
+        </div>
       </div>
 
       {/* Candidate Title */}
@@ -109,9 +119,13 @@ export const CandidateCard: React.FC<CandidateCardProps> = ({
       {/* Action Button */}
       <div className="candidate-actions">
         {hasVoted ? (
-          <button className="btn btn-disabled w-full" disabled title="You have already cast your vote.">
+          <button
+            className={`btn w-full ${isUserChoice ? 'btn-voted-choice' : 'btn-disabled'}`}
+            disabled
+            title={isUserChoice ? 'You voted for this candidate.' : 'You have already cast your vote.'}
+          >
             <Check size={16} className="text-emerald" />
-            <span>Vote Recorded</span>
+            <span>{isUserChoice ? 'Your Recorded Vote' : 'Vote Recorded'}</span>
           </button>
         ) : !isConnected ? (
           <button
